@@ -1,0 +1,29 @@
+================================================================================
+  VS CODE - QUICK START COMMANDS
+  Online Learning Platform - MEAN Stack Project
+================================================================================
+
+TERMINAL 1 - BACKEND:
+---------------------
+cd backend
+npm run dev
+
+TERMINAL 2 - FRONTEND:
+----------------------
+cd frontend\online-learning-frontend
+ng serve --open
+
+================================================================================
+ACCESS:
+- Frontend: http://localhost:4200
+- Backend:  http://localhost:5000
+
+REQUIREMENTS:
+- MongoDB must be running
+- Node.js installed
+- Angular CLI installed
+
+STOP SERVERS:
+- Press Ctrl+C in each terminal
+================================================================================
+

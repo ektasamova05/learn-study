@@ -1,0 +1,76 @@
+<div class="fade-in">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h2>📚 Available Courses</h2>
+        <p class="text-muted mb-0 mt-2">Manage and explore all your learning courses</p>
+      </div>
+      <a class="btn btn-primary btn-lg" routerLink="/courses/new">
+        <i class="bi bi-plus-circle me-2"></i>Add New Course
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading courses...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <strong>⚠️ Error:</strong> {{ error }}
+    <button class="btn btn-sm btn-outline-danger ms-3" (click)="fetchCourses()">Retry</button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && courses.length === 0" class="empty-state">
+    <div class="empty-state-icon">📖</div>
+    <h3>No Courses Yet</h3>
+    <p class="text-muted mb-4">Get started by creating your first course!</p>
+    <a class="btn btn-primary btn-lg" routerLink="/courses/new">
+      Create Your First Course
+    </a>
+  </div>
+
+  <!-- Courses Grid -->
+  <div *ngIf="!loading && courses.length > 0" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let course of courses; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+      <div class="course-card card shadow-sm">
+        <div class="card-header-gradient">
+          <h5 class="mb-0 text-white">{{ course.title }}</h5>
+        </div>
+        <div class="card-body">
+          <div class="course-info">
+            <strong>👤 Instructor:</strong>
+            <span>{{ course.instructor }}</span>
+          </div>
+          <div class="course-info">
+            <strong>📁 Category:</strong>
+            <span>{{ course.category }}</span>
+          </div>
+          <div class="course-info">
+            <strong>📊 Level:</strong>
+            <span class="level-badge" [ngClass]="course.level.toLowerCase()">
+              {{ course.level }}
+            </span>
+            <strong>⏱️ Duration:</strong>
+            <span>{{ course.duration }}h</span>
+          </div>
+          <p class="course-description">{{ course.description }}</p>
+          <div class="card-actions">
+            <button class="btn btn-outline-primary flex-fill" (click)="onEdit(course)">
+              ✏️ Edit
+            </button>
+            <button class="btn btn-outline-danger flex-fill" (click)="onDelete(course)">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
